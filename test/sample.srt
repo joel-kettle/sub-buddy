@@ -1,0 +1,39 @@
+1
+00:00:00,000 --> 00:00:02,500
+This cue starts at 0 seconds.
+
+2
+00:00:03,000 --> 00:00:05,500
+Three seconds in.
+
+3
+00:00:06,000 --> 00:00:08,500
+Six seconds — <i>italic works</i>.
+
+4
+00:00:09,000 --> 00:00:11,500
+Nine seconds.
+
+5
+00:00:12,000 --> 00:00:14,500
+Twelve seconds.
+
+6
+00:00:15,000 --> 00:00:17,500
+Fifteen seconds.
+
+7
+00:00:18,000 --> 00:00:20,500
+Eighteen seconds.
+
+8
+00:00:21,000 --> 00:00:23,500
+Twenty-one seconds.
+
+9
+00:00:24,000 --> 00:00:26,500
+Twenty-four seconds.
+
+10
+00:00:27,000 --> 00:00:29,500
+Twenty-seven seconds — last cue.

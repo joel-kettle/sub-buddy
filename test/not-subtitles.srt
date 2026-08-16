@@ -1,0 +1,2 @@
+This is just a text file that happens to end in .srt.
+There are no cues in it at all.

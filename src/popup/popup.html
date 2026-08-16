@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="head">
+        <span class="mark" aria-hidden="true"></span>
+        <h1>Subtitle overlay</h1>
+      </header>
+
+      <section class="block">
+        <p class="label">Video</p>
+        <div id="videos" class="videos"></div>
+      </section>
+
+      <section class="block" id="sourceBlock" hidden>
+        <p class="label">Subtitle file</p>
+        <button type="button" id="drop" class="drop">
+          <span class="drop-main">Choose a file</span>
+          <span class="drop-sub">.srt or .vtt — or drop one here</span>
+        </button>
+        <input type="file" id="file" accept=".srt,.vtt,text/vtt,text/plain" hidden />
+      </section>
+
+      <section class="block" id="timingBlock" hidden>
+        <p class="label">Timing</p>
+        <div class="nudge" id="nudge" tabindex="0" role="group" aria-label="Subtitle timing offset">
+          <button type="button" class="step" data-delta="-0.5" aria-label="Subtitles 0.5 seconds earlier">−0.5</button>
+          <button type="button" class="offset" id="offset" aria-label="Reset offset">+0.00s</button>
+          <button type="button" class="step" data-delta="0.5" aria-label="Subtitles 0.5 seconds later">+0.5</button>
+        </div>
+        <p class="hint">Arrow keys nudge by 0.1 · click the value to reset</p>
+        <pre class="cue" id="preview"></pre>
+      </section>
+
+      <footer class="foot" id="foot" hidden>
+        <span class="meta" id="meta"></span>
+        <button type="button" class="remove" id="remove">Remove</button>
+      </footer>
+
+      <p class="status" id="status" role="status"></p>
+    </div>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

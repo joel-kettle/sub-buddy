@@ -1,0 +1,352 @@
+/*
+ * Palette borrowed from broadcast captioning: teletext and CEA-608 render
+ * on a limited set of colours — white, yellow, cyan — over black. The yellow
+ * here is the one European broadcast subtitles have used for forty years.
+ * Type is monospace-forward because timecode is the material this tool
+ * actually handles, and timecode wants a fixed grid.
+ */
+
+:root {
+  --ink: #0f1216;
+  --panel: #171b21;
+  --panel-hi: #1e242c;
+  --rule: #272e38;
+  --text: #e6e9ee;
+  --dim: #7f8a98;
+  --yellow: #f5d949;
+  --cyan: #6fd8e3;
+  --red: #ef7a76;
+
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", Menlo, Consolas, monospace;
+  --sans: ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  width: 336px;
+  margin: 0;
+  background: var(--ink);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 12px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ------------------------------------------------------------------ header */
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.mark {
+  position: relative;
+  width: 20px;
+  height: 14px;
+  border-radius: 2px;
+  background: #000;
+  box-shadow: inset 0 0 0 1px var(--rule);
+  flex: none;
+}
+
+.mark::before,
+.mark::after {
+  content: "";
+  position: absolute;
+  left: 3px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--yellow);
+}
+
+.mark::before {
+  top: 5px;
+  width: 14px;
+}
+
+.mark::after {
+  top: 9px;
+  width: 9px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* ------------------------------------------------------------------ blocks */
+
+.block {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.label {
+  margin: 0 0 9px;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+/* ------------------------------------------------------------------ videos */
+
+.videos {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.video {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.video:hover {
+  background: var(--panel-hi);
+}
+
+.video[aria-pressed="true"] {
+  border-color: var(--yellow);
+  background: var(--panel-hi);
+}
+
+.video-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--sans);
+  font-size: 12px;
+}
+
+.video-spec {
+  flex: none;
+  color: var(--dim);
+  font-size: 11px;
+}
+
+.video[aria-pressed="true"] .video-spec {
+  color: var(--yellow);
+}
+
+.empty {
+  margin: 0;
+  color: var(--dim);
+  font-family: var(--sans);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* -------------------------------------------------------------------- drop */
+
+.drop {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 100%;
+  padding: 14px 12px;
+  border: 1px dashed var(--rule);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.12s, background 0.12s;
+}
+
+.drop:hover,
+.drop.over {
+  border-color: var(--yellow);
+  background: var(--panel);
+}
+
+.drop-main {
+  font-weight: 600;
+}
+
+.drop-sub {
+  color: var(--dim);
+  font-size: 11px;
+}
+
+.drop.loaded .drop-main {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--cyan);
+}
+
+/* ------------------------------------------------------------------ timing */
+
+.nudge {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr 1fr;
+  gap: 4px;
+  border-radius: 4px;
+}
+
+.nudge:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+.step,
+.offset {
+  padding: 9px 0;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--panel);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.step:hover,
+.offset:hover {
+  background: var(--panel-hi);
+}
+
+.offset {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+  color: var(--yellow);
+  border-color: transparent;
+  background: transparent;
+}
+
+.offset.zero {
+  color: var(--dim);
+  cursor: default;
+}
+
+.hint {
+  margin: 8px 0 0;
+  color: var(--dim);
+  font-size: 10px;
+  letter-spacing: 0.02em;
+}
+
+/* The preview is a literal SubRip block. Nudging the offset rewrites the
+   timecodes in front of you, which is how you check sync without guessing. */
+.cue {
+  margin: 12px 0 0;
+  padding: 10px 11px;
+  border-left: 2px solid var(--yellow);
+  border-radius: 0 4px 4px 0;
+  background: var(--panel);
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.cue-index {
+  color: var(--dim);
+}
+
+.cue-time {
+  color: var(--yellow);
+  font-variant-numeric: tabular-nums;
+}
+
+.cue-text {
+  color: var(--text);
+}
+
+/* ------------------------------------------------------------------ footer */
+
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 16px;
+}
+
+.meta {
+  color: var(--dim);
+  font-size: 11px;
+}
+
+.remove {
+  padding: 5px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--dim);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.remove:hover {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+/* ------------------------------------------------------------------ status */
+
+.status {
+  margin: 0;
+  padding: 0 16px;
+  max-height: 0;
+  overflow: hidden;
+  color: var(--red);
+  font-family: var(--sans);
+  font-size: 11.5px;
+  line-height: 1.45;
+  transition: max-height 0.15s, padding 0.15s;
+}
+
+.status.show {
+  max-height: 80px;
+  padding: 0 16px 13px;
+}
+
+.status.info {
+  color: var(--cyan);
+}
+
+/* --------------------------------------------------------------- a11y base */
+
+button:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

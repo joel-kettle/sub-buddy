@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Subtitle Overlay — test page</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 32px;
+        background: #0f1216;
+        color: #e6e9ee;
+        font: 14px/1.6 ui-sans-serif, system-ui, sans-serif;
+      }
+      h1 { font-size: 18px; margin: 0 0 4px; }
+      p { color: #7f8a98; max-width: 60ch; }
+      section { margin: 32px 0; }
+      h2 { font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #f5d949; }
+      video { width: 480px; max-width: 100%; background: #000; border-radius: 4px; }
+    </style>
+  </head>
+  <body>
+    <h1>Subtitle Overlay — test page</h1>
+    <p>
+      The clip has its own timecode burned in. Load <code>sample.srt</code> from this folder: each cue
+      names the second it should appear on, so any drift is visible against the on-screen clock, and
+      the nudge buttons should move the text relative to it.
+    </p>
+
+    <section>
+      <h2>Plain video in the document</h2>
+      <video src="clock.mp4" controls preload="metadata"></video>
+    </section>
+
+    <section>
+      <h2>Video inside an open shadow root</h2>
+      <p>Detection has to walk into this one. It should show up in the picker as a second video.</p>
+      <custom-player></custom-player>
+    </section>
+
+    <section>
+      <h2>Video inside an iframe</h2>
+      <p>
+        Lives in a different frame from this page. The extension has to run in that frame and the
+        popup has to send the cues back to it specifically, not to the top frame.
+      </p>
+      <iframe src="embed.html" width="480" height="270" style="border:0;border-radius:4px" title="Embedded player"></iframe>
+    </section>
+
+    <section>
+      <h2>Video added after page load</h2>
+      <p>Appears three seconds in, to exercise the mutation observer. Reopen the popup to see it.</p>
+      <div id="late"></div>
+    </section>
+
+    <script>
+      customElements.define(
+        "custom-player",
+        class extends HTMLElement {
+          connectedCallback() {
+            const root = this.attachShadow({ mode: "open" });
+            root.innerHTML =
+              '<style>video{width:480px;max-width:100%;border-radius:4px;background:#000}</style>' +
+              '<video src="clock.mp4" controls preload="metadata"></video>';
+          }
+        }
+      );
+
+      setTimeout(() => {
+        const video = document.createElement("video");
+        video.src = "clock.mp4";
+        video.controls = true;
+        video.preload = "metadata";
+        video.style.cssText = "width:480px;max-width:100%;border-radius:4px;background:#000";
+        document.getElementById("late").append(video);
+      }, 3000);
+    </script>
+  </body>
+</html>

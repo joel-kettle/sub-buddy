@@ -1,0 +1,19 @@
+1
+00:00:00,000 --> 00:00:02,500
+This cue is fine.
+
+2
+this is not a timestamp --> neither is this
+Should be skipped.
+
+3
+00:00:06,000 --> 00:00:08,500
+This cue is also fine.
+
+4
+00:00:09,000
+Missing the arrow entirely.
+
+5
+
+00:00:12,000 --> 00:00:14,000
